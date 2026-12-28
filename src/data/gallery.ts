@@ -2,22 +2,43 @@ export interface GalleryPhoto {
   id: string;
   src: string;
   alt: string;
+  objectPosition?: string;
 }
 
 /**
- * Automatically bundles ONLY real photographs placed in src/assets/works/.
- * Supported formats: JPG, JPEG, PNG, WebP, AVIF.
- * Zero stock URLs, zero generated images, zero fabricated project captions.
+ * Exact project photographs uploaded by Sharp & Shape Interiors,
+ * served directly from /public/assets/aistudio/ so they bundle cleanly
+ * into dist/ on Vite & Netlify builds with zero external URLs.
  */
-const importedModules = import.meta.glob<string>(
-  '../assets/works/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
-  { eager: true, import: 'default' }
-);
-
-export const GALLERY_PHOTOS: GalleryPhoto[] = Object.entries(importedModules)
-  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
-  .map(([, src], index) => ({
-    id: `work-${index + 1}`,
-    src,
-    alt: `Sharp & Shape Interiors client work photograph ${index + 1}`,
-  }));
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'work-1',
+    src: '/assets/aistudio/image_2f19ecd9.png',
+    alt: 'Sharp & Shape Interiors client work photograph 1',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'work-2',
+    src: '/assets/aistudio/image_de4ca2a9.png',
+    alt: 'Sharp & Shape Interiors client work photograph 2',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'work-3',
+    src: '/assets/aistudio/image_f0da76de.png',
+    alt: 'Sharp & Shape Interiors client work photograph 3',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'work-4',
+    src: '/assets/aistudio/image_223015be.png',
+    alt: 'Sharp & Shape Interiors client work photograph 4',
+    objectPosition: 'object-[50%_40%]',
+  },
+  {
+    id: 'work-5',
+    src: '/assets/aistudio/image_a5bc4a9f.png',
+    alt: 'Sharp & Shape Interiors client work photograph 5',
+    objectPosition: 'object-center',
+  },
+];

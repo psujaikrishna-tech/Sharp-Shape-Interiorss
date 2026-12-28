@@ -148,13 +148,13 @@ export function Hero({ primaryPhoto }: HeroProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="h-full overflow-hidden rounded-sm border border-[#E8E4DC] bg-[#F9F8F6]">
+          <div className="flex items-center lg:col-span-6">
+            <div className="aspect-square w-full overflow-hidden rounded-sm border border-[#E8E4DC] bg-[#F9F8F6] lg:max-h-[520px]">
               {primaryPhoto ? (
                 <img
                   src={primaryPhoto.src}
                   alt={primaryPhoto.alt}
-                  className="h-full min-h-[340px] w-full object-cover lg:min-h-[480px]"
+                  className={`h-full w-full object-cover ${primaryPhoto.objectPosition ?? 'object-center'}`}
                   loading="eager"
                 />
               ) : (

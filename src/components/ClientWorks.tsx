@@ -131,13 +131,13 @@ export function ClientWorks({ photos }: ClientWorksProps) {
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Open photograph ${index + 1} of ${photos.length} in full screen`}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#E8E4DC] bg-white text-left transition-colors duration-200 hover:border-[#C5A059]"
+                className="group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#E8E4DC] bg-white text-left transition-colors duration-200 hover:border-[#C5A059]"
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${photo.objectPosition ?? 'object-center'}`}
                 />
               </button>
             ))}
